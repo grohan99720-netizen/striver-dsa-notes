@@ -24,16 +24,32 @@ for (int i = 0; i < arr.length; i++) {
 
 ## 2. Two Pointers — Opposite Ends
 
-**When to use:** Reverse an array or compare/swap elements from both ends.
+**When to use:** Reverse an array/list or compare elements from both ends, such as a basic palindrome check.
 
 **Algorithm:**
 1. Initialize `i = 0` and `j = n - 1`.
 2. Continue while `i < j`.
-3. Process or swap the two pointed elements.
+3. Swap the two elements (for reversal), or compare them (for palindrome checking).
 4. Move `i++` and `j--`.
+5. For palindrome checking, return false immediately on a mismatch.
 
-- **Time:** O(n), because the pointers move toward each other.
-- **Auxiliary space:** O(1) for in-place swapping.
+```java
+int i = 0;
+int j = s.length() - 1;
+
+while (i < j) {
+    if (s.charAt(i) != s.charAt(j)) {
+        return false;
+    }
+    i++;
+    j--;
+}
+return true;
+```
+
+- **Time:** O(n).
+- **Auxiliary space:** O(1) when using `charAt()` or in-place swapping.
+- **Reminder:** Calling `toCharArray()` creates an additional O(n) array.
 
 ## 3. Prefix Sum / Running Sum
 
@@ -60,9 +76,95 @@ for (int i = 0; i < arr.length; i++) {
 - **Time:** Usually O(n) expected with a hash map, or O(n + k) when processing k distinct values.
 - **Auxiliary space:** O(k), where k is the number of distinct values. A fixed-size count array uses O(1) relative to input size when its size is fixed.
 
-**Remember:** For anagrams, compare lengths first, increment counts from one string, and decrement counts using the other string.
+**Anagram reminder:** Compare lengths first, increment counts from one string, and decrement counts using the other string.
 
-## 5. Euclidean Algorithm — GCD
+## 5. HashMap — Basic Operations
+
+**When to use:** Store a relationship between keys and values, such as character mappings.
+
+```java
+HashMap<Character, Character> map = new HashMap<>();
+
+map.put('a', 'x');       // insert or update
+map.get('a');            // returns 'x'
+map.containsKey('a');    // returns true
+map.remove('a');         // removes the key
+```
+
+**Important points:**
+- A map stores key-value pairs.
+- Keys are unique. Putting an existing key again replaces its old value.
+- `containsKey(key)` returns a boolean.
+- `get(key)` returns the value, or null if the key is absent (assuming null values are not being stored).
+- For a one-to-one relationship, sometimes check both directions using two maps.
+
+## 6. Bidirectional Mapping
+
+**When to use:** Check whether two sets of values have a consistent one-to-one correspondence, as in Isomorphic Strings.
+
+**Algorithm:**
+1. Maintain map A→B and map B→A.
+2. For each paired item, if both keys are new, store both directions.
+3. Otherwise, verify that both existing mappings match.
+4. If either direction conflicts, reject the input.
+
+**Why two maps?** A one-way map would allow two different source characters to map to the same target character.
+
+- **Time:** O(n) expected for n items.
+- **Auxiliary space:** O(k), where k is the number of distinct mapped values.
+
+## 7. Longest Common Prefix — Compare Columns
+
+**When to use:** Find the longest starting sequence shared by every string.
+
+**Algorithm:**
+1. Use the first string as the reference.
+2. For each index in the first string, compare that position in every other string.
+3. Before using `charAt(j)`, check that `j < str[i].length()`.
+4. Stop at the first mismatch or when any string ends.
+5. Keep the matched characters in a StringBuilder.
+
+- **Time:** O(n × m), where n is the number of strings and m is the reference string length.
+- **Auxiliary space:** O(m) for the resulting prefix.
+
+## 8. Right-to-Left Scan — Largest Odd Prefix
+
+**When to use:** Find the largest odd-valued prefix of a digit string.
+
+**Observation:** An integer is odd when its final digit is odd. The rightmost odd digit gives the longest valid prefix.
+
+**Algorithm:**
+1. Scan from the last character toward the beginning.
+2. Stop at the first odd digit.
+3. Skip leading zeros in the prefix.
+4. Return the substring ending just after the odd digit.
+5. If no odd digit exists, return an empty string.
+
+- **Time:** O(n).
+- **Auxiliary space:** O(1), excluding the returned substring.
+
+## 9. String Rotation — Concatenate and Search
+
+**When to use:** Check whether one string is a rotation of another.
+
+**Observation:** If `goal` is a rotation of `s`, it must occur in `s + s`.
+
+**Algorithm:**
+1. If the lengths differ, return false.
+2. Concatenate the string with itself.
+3. Check whether the concatenated string contains `goal`.
+
+```java
+if (s.length() != goal.length()) {
+    return false;
+}
+return (s + s).contains(goal);
+```
+
+- **Auxiliary space:** O(n) for the concatenated string.
+- **Time:** Depends on substring-search implementation; do not assume every `contains()` implementation is guaranteed O(n).
+
+## 10. Euclidean Algorithm — GCD
 
 **When to use:** Find the greatest common divisor of two integers.
 
@@ -74,7 +176,7 @@ for (int i = 0; i < arr.length; i++) {
 - **Time:** O(log(min(a, b))) for positive inputs.
 - **Auxiliary space:** O(1) in the iterative version.
 
-## 6. LCM Using GCD
+## 11. LCM Using GCD
 
 **Formula:** `LCM(a, b) = (a / GCD(a, b)) * b` for nonzero inputs; use an absolute value if negative inputs are allowed.
 
@@ -82,7 +184,7 @@ for (int i = 0; i < arr.length; i++) {
 - **Auxiliary space:** O(1) with an iterative GCD.
 - **Overflow reminder:** Divide before multiplying.
 
-## 7. Basic Prime Checking
+## 12. Basic Prime Checking
 
 **Beginner algorithm:** For `n > 1`, try divisors from `2` through `n - 1`. If any divides evenly, it is not prime; otherwise it is prime.
 
@@ -146,3 +248,4 @@ Space complexity describes extra memory growth as input size increases.
 5. Am I storing values when only a count is needed?
 6. Can the answer overflow an `int`?
 7. Have I stated time and auxiliary space separately?
+8. Have I tested the smallest input, repeated characters, and boundary cases?
