@@ -12,10 +12,10 @@ Java notes and revision points following the [official Striver A2Z DSA Sheet](ht
 - [Arrays — More Problems](Arrays/array-more-problems.md): reverse an array, second-highest occurring element, and sum of highest and lowest frequency.
 
 ### Basic Strings
-- [Valid Anagram](Strings/basic-strings.md): LeetCode 242, frequency-counting approach.
+- [Basic Strings](Strings/basic-strings.md): Valid Anagram, Reverse String, Palindrome Check, Largest Odd Number in String, Longest Common Prefix, Isomorphic Strings, and Rotate String.
 
 ### Revision
-- [Patterns and Complexity](Patterns/patterns-and-complexity.md): reusable algorithms, common DSA patterns, and general time and space complexity reference.
+- [Patterns and Complexity](Patterns/patterns-and-complexity.md): reusable algorithms, common DSA patterns, HashMap basics, and general time and space complexity reference.
 
 ## How to use these notes
 
@@ -23,3 +23,4 @@ Java notes and revision points following the [official Striver A2Z DSA Sheet](ht
 - Read the problem and try it before referring to the approach or Java code.
 - Problem notes distinguish between topics discussed and solutions that have been fully tested.
 - Use the patterns file for quick revision; keep problem-specific details in the topic files.
+- In learning sessions, try the problem first. Ask for syntax or hints when needed; reveal the complete solution only when explicitly requested.
