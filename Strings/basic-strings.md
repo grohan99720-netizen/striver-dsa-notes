@@ -6,20 +6,33 @@
 
 **Problem:** Given two strings, determine whether one string is an anagram of the other. Anagrams contain exactly the same characters with the same frequencies, possibly in a different order.
 
-**Approach chosen:** Frequency counting.
+**Approach practised:** Frequency counting.
 
 **Reasoning:**
-1. First compare the string lengths. If they differ, they cannot be anagrams.
+1. Compare string lengths first. If they differ, return `false`.
 2. Count the characters in the first string.
-3. Traverse the second string and decrease the matching character count.
-4. If a required character is missing or its count becomes negative, the strings are not anagrams.
-5. If all counts balance, they are anagrams.
+3. Traverse the second string and decrease the matching counts.
+4. If a required character is missing or a count becomes negative, the strings are not anagrams.
+5. If all 26 counts return to zero, the strings are anagrams.
 
-**Hints we discussed:** Check lengths before counting; while processing the second string, decrease the stored frequency.
+**Two implementations discussed:**
+- A `HashMap<Character, Integer>` with `getOrDefault()`, incrementing for the first string and decrementing for the second.
+- A fixed-size `int[26]` frequency array for lowercase English letters:
+  - Increment with `hash[s.charAt(i) - 'a']++`.
+  - Decrement with `hash[t.charAt(i) - 'a']--`.
+  - Check all 26 positions for zero.
 
-- **Status:** You chose the frequency approach and worked through hints. You said you would implement it while solving the code, so a final Java submission is not recorded here.
-- **Pattern:** Frequency counting.
-- **Assumption to check:** A fixed-size array such as `int[26]` works only when the input is restricted to lowercase English letters. For a broader character set, choose a suitable map or character-count representation.
+**Mistakes caught while coding:**
+- Use `int[] hash = new int[26];`, not `int hash = new int[26];`.
+- Use `i < s.length()`, not `i < s.length() - 1`, so the last character is included.
+- Convert a character to an index with `ch - 'a'`; `hash[t.charAt(i)]` uses the character code and is out of range.
+- The final check must inspect all 26 positions, not only the first `t.length()` positions.
+
+- **Time:** O(n + 26) = O(n).
+- **Auxiliary space:** O(1) for the fixed 26-element array.
+- **Assumption:** The `int[26]` approach requires lowercase English letters ('a' to 'z'). Use a map or another suitable representation for a broader character set.
+- **Status:** The frequency-array approach was written and debugged together. A final corrected submission or accepted result was not confirmed.
+- **Pattern:** Frequency counting / increment and decrement.
 
 ## 2. Reverse a String — In-place List Version
 
@@ -91,7 +104,7 @@ class Solution {
 
 - **Time:** O(n).
 - **Auxiliary space:** O(1) with `charAt()`.
-- **Code detail learned:** Java method name is `toCharArray()` (capital T and A). The original attempt used a character array; that also works, but creates O(n) extra space.
+- **Code detail learned:** Java method name is `toCharArray()` (capital C and A). The original attempt used a character array; that also works, but creates O(n) extra space.
 - **Platform distinction:** LeetCode 125 ignores non-alphanumeric characters and letter case. The basic palindrome-check version practiced here compares characters exactly, so it is not the full LeetCode 125 specification.
 - **Status:** Basic two-pointer logic was written correctly; the submitted version used `toCharArray()`. The O(1)-space `charAt()` version is recorded as an improvement.
 
@@ -282,10 +295,95 @@ class Solution {
 
 **Dry run:** `s = "abcde"`; `s + s = "abcdeabcde"`. The string `"cdeab"` occurs inside it, so return `true`.
 
-- **Time:** Depends on the implementation of substring search; the concatenation uses O(n) time and space, and a general worst-case substring search can take more than linear time.
+- **Time:** Depends on the implementation of substring search; concatenation uses O(n) time and space, and a general worst-case substring search can take more than linear time.
 - **Auxiliary space:** O(n) for the concatenated string.
-- **Status:** The concatenation observation and solution were discussed. You asked that future problems should not be given as direct solutions unless you explicitly request them; no independent implementation or accepted submission was confirmed.
+- **Status:** The concatenation observation and solution were discussed. No independent implementation or accepted submission was confirmed.
 - **Pattern:** String concatenation + substring search for rotation.
+
+## 8. Sort Characters by Frequency — Unique-Character Variant
+
+**Striver practice problem:** Return the unique characters sorted by decreasing frequency. If frequencies tie, arrange those characters alphabetically.
+
+**Related LeetCode problem:** [451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) is related, but it returns a string containing every character repeated according to its frequency. It does not require alphabetical order for ties.
+
+**Example:** `s = "tree"` → unique-character result: `[e, r, t]`.
+- e occurs twice.
+- r and t occur once, so alphabetical order puts r before t.
+
+**Approach practised:**
+1. Count each character in `HashMap<Character, Integer>`.
+2. Get unique characters with `map.keySet()`.
+3. Convert the keys to an `ArrayList<Character>`.
+4. Sort with a comparator: higher frequency first; if equal, alphabetical order.
+5. Return the sorted list.
+
+**Comparator for the Striver unique-character variant:**
+
+```java
+list.sort((a, b) -> {
+    if (!map.get(a).equals(map.get(b))) {
+        return map.get(b) - map.get(a);
+    }
+    return a - b;
+});
+```
+
+**Java collection syntax learned:**
+- `map.keySet()` returns the unique keys from a map.
+- `new ArrayList<>(map.keySet())` makes a sortable list of those keys.
+- `Collections.sort(list)` sorts naturally (alphabetically for characters).
+- `list.sort((a, b) -> ...)` accepts a custom comparator.
+- Comparator result: negative means the first argument comes first; positive means the second comes first; zero means equal under that comparison.
+
+## 9. LeetCode 451 — Sort Characters By Frequency
+
+**Link:** https://leetcode.com/problems/sort-characters-by-frequency/
+
+**Problem:** Return the complete string sorted by decreasing character frequency. Every occurrence must be included. Characters with equal frequency may appear in either order.
+
+**Java solution using the HashMap → ArrayList → sorting → StringBuilder approach:**
+
+```java
+import java.util.*;
+
+class Solution {
+    public String frequencySort(String s) {
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < s.length(); i++) {
+            map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0) + 1);
+        }
+
+        ArrayList<Character> list = new ArrayList<>(map.keySet());
+
+        list.sort((a, b) -> map.get(b) - map.get(a));
+
+        StringBuilder sb = new StringBuilder();
+
+        for (char ch : list) {
+            for (int i = 0; i < map.get(ch); i++) {
+                sb.append(ch);
+            }
+        }
+
+        return sb.toString();
+    }
+}
+```
+
+**Dry run:** `s = "tree"` gives frequencies `e=2, r=1, t=1`. After sorting by frequency, e is first; r and t can be in either order. Building the result gives `"eetr"` or `"eert"`, both valid.
+
+**Mistakes caught while coding:**
+- The counting loop must use `i < s.length()`; `i < s.length() - 1` skips the last character.
+- Use default frequency 0 in `getOrDefault(ch, 0) + 1`, not 1.
+- The comparator must return an integer for every comparison. For LeetCode 451, `list.sort((a, b) -> map.get(b) - map.get(a))` is enough because alphabetical tie-breaking is not required.
+- Appending each unique character once is insufficient. Use an inner loop that appends it `map.get(ch)` times.
+- The list is an intermediate sortable collection; the final answer is built and returned as a String.
+
+- **Time:** O(n + k log k), where n is the string length and k is the number of unique characters.
+- **Auxiliary space:** O(k) for the map/list, plus O(n) for the result builder/string.
+- **Status:** The complete solution was written together after the user requested it. Independent LeetCode acceptance was not confirmed.
+- **Pattern:** Frequency counting + custom sorting + reconstructing output.
 
 ---
 
@@ -294,4 +392,5 @@ class Solution {
 - You practised two pointers for reversing a character list and checking a basic palindrome.
 - You practised nested while loops and `StringBuilder` for Longest Common Prefix.
 - You learned basic HashMap operations through small exercises before applying two-way character mapping.
-- For future problems, start with your own approach. Give syntax or hints when requested; do not reveal the full solution unless explicitly asked.
+- You learned `keySet()`, ArrayList construction from map keys, custom comparators, and StringBuilder repetition while working on frequency sorting.
+- For future problems, start with your own approach. Give syntax or hints when requested; do not reveal the full solution unless you explicitly request it.
