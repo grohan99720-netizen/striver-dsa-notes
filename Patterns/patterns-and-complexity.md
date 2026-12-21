@@ -68,27 +68,45 @@ return true;
 
 **When to use:** Count occurrences, compare character composition, or find values with highest/lowest frequency.
 
-**Algorithm:**
-1. Create a frequency structure, such as a `HashMap` or a fixed-size count array when the value range is known.
-2. Traverse the input and increment the count for each value.
-3. Process the counts to answer the question.
+**HashMap version:**
+
+```java
+HashMap<Character, Integer> map = new HashMap<>();
+for (int i = 0; i < s.length(); i++) {
+    char ch = s.charAt(i);
+    map.put(ch, map.getOrDefault(ch, 0) + 1);
+}
+```
+
+**Fixed-size array version for lowercase English letters:**
+
+```java
+int[] hash = new int[26];
+for (int i = 0; i < s.length(); i++) {
+    hash[s.charAt(i) - 'a']++;
+}
+```
+
+- Use a fixed-size array when the value range is small and known.
+- Use a HashMap when the keys/range are not conveniently represented by a small fixed array.
+- For anagrams, compare lengths first, increment counts from one string, decrement using the other string, then check that every count is zero.
+- For highest/lowest frequency, count first and then traverse the actual stored frequencies. Do not treat absent values as having frequency zero.
 
 - **Time:** Usually O(n) expected with a hash map, or O(n + k) when processing k distinct values.
 - **Auxiliary space:** O(k), where k is the number of distinct values. A fixed-size count array uses O(1) relative to input size when its size is fixed.
 
-**Anagram reminder:** Compare lengths first, increment counts from one string, and decrement counts using the other string.
-
 ## 5. HashMap — Basic Operations
 
-**When to use:** Store a relationship between keys and values, such as character mappings.
+**When to use:** Store a relationship between keys and values, such as character frequencies or character mappings.
 
 ```java
-HashMap<Character, Character> map = new HashMap<>();
-
-map.put('a', 'x');       // insert or update
-map.get('a');            // returns 'x'
-map.containsKey('a');    // returns true
-map.remove('a');         // removes the key
+HashMap<Character, Integer> freq = new HashMap<>();
+freq.put('a', 1);                   // insert or update
+freq.get('a');                      // returns 1
+freq.getOrDefault('b', 0);          // returns 0 if b is absent
+freq.containsKey('a');              // returns true
+freq.remove('a');                   // removes the key
+freq.keySet();                      // all unique keys
 ```
 
 **Important points:**
@@ -96,7 +114,9 @@ map.remove('a');         // removes the key
 - Keys are unique. Putting an existing key again replaces its old value.
 - `containsKey(key)` returns a boolean.
 - `get(key)` returns the value, or null if the key is absent (assuming null values are not being stored).
-- For a one-to-one relationship, sometimes check both directions using two maps.
+- `getOrDefault(key, defaultValue)` returns the stored value or the supplied default.
+- `keySet()` gives the unique keys; it does not guarantee alphabetical or insertion order.
+- `new ArrayList<>(map.keySet())` copies those keys into a list that can be sorted.
 
 ## 6. Bidirectional Mapping
 
@@ -164,7 +184,66 @@ return (s + s).contains(goal);
 - **Auxiliary space:** O(n) for the concatenated string.
 - **Time:** Depends on substring-search implementation; do not assume every `contains()` implementation is guaranteed O(n).
 
-## 10. Euclidean Algorithm — GCD
+## 10. Sorting with a Comparator
+
+**When to use:** Sort objects by a custom rule, such as frequency descending and then alphabetical order.
+
+**Copy unique HashMap keys into a sortable list:**
+
+```java
+ArrayList<Character> list = new ArrayList<>(map.keySet());
+```
+
+**Frequency descending only (ties may be in either order):**
+
+```java
+list.sort((a, b) -> map.get(b) - map.get(a));
+```
+
+**Frequency descending, then alphabetical order:**
+
+```java
+list.sort((a, b) -> {
+    if (!map.get(a).equals(map.get(b))) {
+        return map.get(b) - map.get(a);
+    }
+    return a - b;
+});
+```
+
+**Comparator result:**
+- Negative: first argument comes before the second.
+- Positive: second argument comes before the first.
+- Zero: the two items are equal according to the comparator.
+
+**Important distinction:** Sorting unique keys only sorts the distinct characters. To build a full frequency-sorted string, append each character as many times as its stored frequency.
+
+- **Time:** O(k log k) to sort k unique characters.
+- **Auxiliary space:** O(k) for the list, apart from the map and output.
+
+## 11. Build a String with StringBuilder
+
+**When to use:** Repeatedly append characters or strings without creating a new String on every concatenation.
+
+```java
+StringBuilder sb = new StringBuilder();
+
+for (char ch : list) {
+    for (int i = 0; i < map.get(ch); i++) {
+        sb.append(ch);
+    }
+}
+
+String answer = sb.toString();
+```
+
+- `append(ch)` adds a character.
+- `toString()` converts the builder into a String.
+- `list.toString()` is different: it produces a display form such as `[e, r, t]`, including brackets and separators.
+- **Time:** O(n) to append n output characters.
+- **Auxiliary space:** O(n) for the builder/output.
+
+## 12. Euclidean Algorithm — GCD
 
 **When to use:** Find the greatest common divisor of two integers.
 
@@ -176,7 +255,7 @@ return (s + s).contains(goal);
 - **Time:** O(log(min(a, b))) for positive inputs.
 - **Auxiliary space:** O(1) in the iterative version.
 
-## 11. LCM Using GCD
+## 13. LCM Using GCD
 
 **Formula:** `LCM(a, b) = (a / GCD(a, b)) * b` for nonzero inputs; use an absolute value if negative inputs are allowed.
 
@@ -184,7 +263,7 @@ return (s + s).contains(goal);
 - **Auxiliary space:** O(1) with an iterative GCD.
 - **Overflow reminder:** Divide before multiplying.
 
-## 12. Basic Prime Checking
+## 14. Basic Prime Checking
 
 **Beginner algorithm:** For `n > 1`, try divisors from `2` through `n - 1`. If any divides evenly, it is not prime; otherwise it is prime.
 
