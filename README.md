@@ -12,10 +12,10 @@ Java notes and revision points following the [official Striver A2Z DSA Sheet](ht
 - [Arrays — More Problems](Arrays/array-more-problems.md): reverse an array, second-highest occurring element, and sum of highest and lowest frequency.
 
 ### Basic Strings
-- [Basic Strings](Strings/basic-strings.md): Valid Anagram, Reverse String, Palindrome Check, Largest Odd Number in String, Longest Common Prefix, Isomorphic Strings, and Rotate String.
+- [Basic Strings](Strings/basic-strings.md): Valid Anagram, Reverse String, Palindrome Check, Largest Odd Number in String, Longest Common Prefix, Isomorphic Strings, Rotate String, and Sort Characters by Frequency.
 
 ### Revision
-- [Patterns and Complexity](Patterns/patterns-and-complexity.md): reusable algorithms, common DSA patterns, HashMap basics, and general time and space complexity reference.
+- [Patterns and Complexity](Patterns/patterns-and-complexity.md): reusable algorithms, frequency counting, HashMap and ArrayList operations, custom comparators, StringBuilder, and general time and space complexity reference.
 
 ## How to use these notes
 
