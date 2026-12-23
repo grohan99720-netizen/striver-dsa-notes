@@ -14,6 +14,9 @@ Java notes and revision points following the [official Striver A2Z DSA Sheet](ht
 ### Basic Strings
 - [Basic Strings](Strings/basic-strings.md): Valid Anagram, Reverse String, Palindrome Check, Largest Odd Number in String, Longest Common Prefix, Isomorphic Strings, Rotate String, and Sort Characters by Frequency.
 
+### Recursion
+- [Recursion — Basics](Recursion/recursion-basics.md): recursion fundamentals, base cases, recursive calls, call stack, and the array-sum recursion exercise.
+
 ### Revision
 - [Patterns and Complexity](Patterns/patterns-and-complexity.md): reusable algorithms, frequency counting, HashMap and ArrayList operations, custom comparators, StringBuilder, and general time and space complexity reference.
 
