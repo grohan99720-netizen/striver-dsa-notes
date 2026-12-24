@@ -394,3 +394,46 @@ class Solution {
 - You learned basic HashMap operations through small exercises before applying two-way character mapping.
 - You learned `keySet()`, ArrayList construction from map keys, custom comparators, and StringBuilder repetition while working on frequency sorting.
 - For future problems, start with your own approach. Give syntax or hints when requested; do not reveal the full solution unless you explicitly request it.
+
+
+## 10. Reverse a String I — ArrayList<Character>
+
+**Striver problem:** [Reverse a String I](https://takeuforward.org/plus/dsa/problems/reverse-a-string-i)
+
+**Related LeetCode problem:** [344. Reverse String](https://leetcode.com/problems/reverse-string/) — same reversal idea, but LeetCode expects a character array rather than an ArrayList.
+
+**Problem:** Given a character list, reverse it in place.
+
+**Java solution for the ArrayList<Character> signature:**
+
+```java
+import java.util.*;
+
+class Solution {
+    public ArrayList<Character> reverseString(ArrayList<Character> s) {
+        int i = 0;
+        int j = s.size() - 1;
+
+        while (i < j) {
+            char t = s.get(j);
+            s.set(j, s.get(i));
+            s.set(i, t);
+
+            i++;
+            j--;
+        }
+
+        return s;
+    }
+}
+```
+
+**Dry run:** `[h, e, l, l, o]`
+- Swap positions 0 and 4 → `[o, e, l, l, h]`.
+- Swap positions 1 and 3 → `[o, l, l, e, h]`.
+- The pointers meet, so stop.
+
+- **Time:** O(n).
+- **Auxiliary space:** O(1).
+- **Your attempt:** Your first attempt mixed up the ArrayList and character variable, used invalid `get/set` calls, and initialized the pointers in the wrong positions. After the hint, you correctly used `s.get(index)`, `s.set(index, value)`, a temporary character, and two pointers moving inward.
+- **Pattern:** Two pointers + swapping.
