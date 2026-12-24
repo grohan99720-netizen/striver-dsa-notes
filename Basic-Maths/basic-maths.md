@@ -6,17 +6,17 @@ Java notes for the Basic Maths problems discussed so far. A discussion or explan
 
 **Problem:** Determine whether an integer is prime. A prime number is greater than 1 and has exactly two positive factors: 1 and itself.
 
-**Basic approach:** Numbers less than or equal to 1 are not prime. Try dividing the number by every integer from 2 up to `n - 1`. If any divides evenly, the number is not prime. If none does, it is prime.
+**Optimal approach:** Numbers less than or equal to 1 are not prime. Check possible divisors from 2 only up to the square root of `n`. If any divisor is found, return `false` immediately.
 
 ```java
 class Solution {
-    public boolean isPrime(int n) {
-        if (n <= 1) {
+    public boolean checkPrime(int num) {
+        if (num <= 1) {
             return false;
         }
 
-        for (int i = 2; i < n; i++) {
-            if (n % i == 0) {
+        for (int i = 2; i <= num / i; i++) {
+            if (num % i == 0) {
                 return false;
             }
         }
@@ -26,10 +26,15 @@ class Solution {
 }
 ```
 
-- **Time:** O(n) for this beginner-friendly version.
+**Why stop at the square root?** If `n = a * b`, both factors cannot be greater than the square root of `n`. If a factor exists beyond the square root, its paired factor must be smaller. Therefore, checking beyond the square root is unnecessary.
+
+The condition `i <= num / i` is equivalent to checking up to the square root for positive `num`, while avoiding possible overflow from `i * i <= num`.
+
+- **Time:** O(√n).
 - **Auxiliary space:** O(1).
 - **Important:** Return false when a divisor is found. Do not count non-divisors as proof of primality.
-- **Learning note:** We discussed the square-root optimization, but you preferred to first understand the basic approach.
+- **Mistake from the attempt:** The first version correctly counted divisors for values greater than 1, but returned true for 0 and 1. Always handle `num <= 1` first.
+- **Learning status:** You first wrote the straightforward divisor-counting approach, then requested and received the square-root optimized version. Independent platform acceptance was not confirmed.
 
 ## 2. Count Prime Numbers Till N
 
