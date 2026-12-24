@@ -328,3 +328,35 @@ Space complexity describes extra memory growth as input size increases.
 6. Can the answer overflow an `int`?
 7. Have I stated time and auxiliary space separately?
 8. Have I tested the smallest input, repeated characters, and boundary cases?
+
+
+## 15. Circular Adjacent Comparison — Sorted and Rotated Array
+
+**When to use:** Validate an array where the end and beginning should be treated as neighbors, such as checking whether an array is sorted and rotated.
+
+**Observation:** Count every position where the current value is greater than the next value, including the last-to-first pair. For a non-decreasing sorted array viewed circularly after rotation, there can be at most one such drop.
+
+**Separate-boundary version:**
+
+```java
+int drops = 0;
+
+for (int i = 0; i < nums.length - 1; i++) {
+    if (nums[i] > nums[i + 1]) {
+        drops++;
+    }
+}
+
+if (nums[nums.length - 1] > nums[0]) {
+    drops++;
+}
+
+return drops <= 1;
+```
+
+**Modulo version:** For a non-empty array, compare `nums[i]` with `nums[(i + 1) % nums.length]` for every index.
+
+- **Time:** O(n).
+- **Auxiliary space:** O(1).
+- **Pitfalls:** Use strict `>` so duplicates are allowed; the last index is `nums.length - 1`, not `nums.length`; include the circular boundary exactly once.
+- **Example:** `[2, 1, 3, 4]` has two drops (`2 > 1` and `4 > 2`), so it is not a valid sorted-and-rotated array.
