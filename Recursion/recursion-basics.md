@@ -11,7 +11,7 @@ Learning notes based on the Striver A2Z DSA Sheet and the TakeUForward recursion
 - Read the recursion basics article, including the call stack.
 - Practised three basic recursion problems from Striver.
 - The three problem names were not all recorded in this session, so they are not guessed here.
-- **Sum of Array Elements II** was discussed and attempted; keep it as in progress until the solution is submitted and verified.
+- **Sum of Array Elements II** was completed, based on your confirmation. Platform submission/acceptance was not confirmed.
 
 ## Core ideas to revise
 
@@ -94,4 +94,4 @@ For `[1, 2, 3]`:
 
 - Recursion article: read.
 - Three basic Striver recursion exercises: practised (only Sum of Array Elements II is named in the recorded session).
-- Sum of Array Elements II: discussed and attempted; completion/submission not confirmed.
+- Sum of Array Elements II: completed based on your confirmation; platform submission/acceptance not confirmed.
