@@ -143,3 +143,58 @@ class Solution {
 - **Your attempt and correction:** Your first comparison used `!=`, which incorrectly rejected equal adjacent values. The correct condition is `nums.get(i) > nums.get(i + 1)`. The loop must use `i < nums.size() - 1`, because the code accesses `i + 1`. Your final code had both conditions correct.
 - **ArrayList syntax reinforced:** Use `nums.get(index)` to access an element and `nums.size()` to get the number of elements.
 - **Pattern:** Adjacent-element comparison / single traversal.
+
+
+## 6. LeetCode 1752 — Check if Array Is Sorted and Rotated
+
+**Link:** [1752. Check if Array Is Sorted and Rotated](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/)
+
+**Problem:** Return `true` if the array can be obtained by taking a non-decreasing sorted array and rotating it some number of positions (including zero); otherwise return `false`. Duplicate values are allowed.
+
+**Key observation:** Count the number of *drops* in the circular array. A drop occurs when the current element is greater than the next element. The last element must also be compared with the first element.
+
+**Java solution — count circular drops:**
+
+```java
+class Solution {
+    public boolean check(int[] nums) {
+        int c = 0;
+
+        for (int i = 0; i < nums.length - 1; i++) {
+            if (nums[i] > nums[i + 1]) {
+                c++;
+            }
+        }
+
+        if (nums[nums.length - 1] > nums[0]) {
+            c++;
+        }
+
+        return c <= 1;
+    }
+}
+```
+
+**Why check the last and first elements?** Rotation makes the array circular for this check. The final-to-first pair is the boundary where the sorted sequence may wrap from its largest value back to its smallest value.
+
+**Dry runs:**
+
+- `[3, 4, 5, 1, 2]`: only `5 > 1` is a drop; `2 > 3` is false. Total drops = 1 → `true`.
+- `[2, 1, 3, 4]`: `2 > 1` and circular pair `4 > 2` are both drops. Total drops = 2 → `false`.
+- `[1, 2, 2, 3]`: no adjacent drop, but `3 > 1` is one circular drop. Total drops = 1 → `true`.
+- An all-equal array has zero drops and is valid.
+
+**Your attempt and corrections:**
+
+1. Your first solution counted only adjacent drops from index 0 through `n - 2`. It missed the last-to-first comparison.
+2. When adding that comparison separately, you initially wrote `nums[nums.length]`. This is out of bounds; the last valid index is `nums.length - 1`.
+3. The circular drop must be included in the same count before checking whether the total exceeds 1. Checking it with an `&&` condition alongside `c > 1` does not correctly combine the two counts.
+4. The final approach keeps your original counting logic, adds the boundary comparison, and returns `c <= 1`.
+
+**Alternative loop idea:** A circular loop can also compare `nums[i]` with `nums[(i + 1) % nums.length]` for every index. The separate boundary check above is easier to connect to your original code.
+
+- **Time:** O(n), one traversal plus one boundary comparison.
+- **Auxiliary space:** O(1).
+- **Pattern:** Adjacent comparison + circular boundary check.
+- **Important distinction:** A normal sorted-array check rejects any adjacent drop. This problem allows one circular drop because the array may be rotated.
+- **Status:** The logic and corrected code were explained. You have not confirmed an independent submission or accepted result.
