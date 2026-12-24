@@ -9,7 +9,7 @@ Java notes and revision points following the [official Striver A2Z DSA Sheet](ht
 
 ### Arrays
 - [Arrays — Basic Problems](Arrays/array-basics.md): divisors, array sum, running sum, counting odd numbers, and checking sorted order.
-- [Arrays — More Problems](Arrays/array-more-problems.md): reverse an array, second-highest occurring element, and sum of highest and lowest frequency.
+- [Arrays — More Problems](Arrays/array-more-problems.md): array reversal, frequency problems, sorted-order checking, and checking whether an array is sorted and rotated (LeetCode 1752).
 
 ### Basic Strings
 - [Basic Strings](Strings/basic-strings.md): Valid Anagram, Reverse String, Palindrome Check, Largest Odd Number in String, Longest Common Prefix, Isomorphic Strings, Rotate String, and Sort Characters by Frequency.
